@@ -1,4 +1,6 @@
 import React from "react";
+import { cn } from "@/lib/utils/cn";
+import { ShadcnButton, type ShadcnButtonProps } from "./shadcn/button";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?:
@@ -13,51 +15,56 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "sm" | "md" | "lg";
 }
 
+// Handy's variant names on top of shadcn's. The extra ones are shadcn variants
+// with a tint: a soft brand fill, and hovers in the warning or error colour.
+const VARIANTS: Record<
+  NonNullable<ButtonProps["variant"]>,
+  { variant: ShadcnButtonProps["variant"]; className?: string }
+> = {
+  primary: { variant: "default" },
+  "primary-soft": {
+    variant: "ghost",
+    className: "bg-primary/15 text-foreground hover:bg-primary/25",
+  },
+  secondary: { variant: "secondary" },
+  outline: { variant: "outline" },
+  warning: {
+    variant: "outline",
+    className:
+      "hover:border-warning hover:bg-warning-wash focus-visible:ring-warning/40",
+  },
+  danger: { variant: "destructive" },
+  "danger-ghost": {
+    variant: "ghost",
+    className: "text-destructive hover:bg-error-wash hover:text-destructive",
+  },
+  ghost: { variant: "ghost" },
+};
+
+const SIZES: Record<
+  NonNullable<ButtonProps["size"]>,
+  ShadcnButtonProps["size"]
+> = {
+  sm: "xs",
+  md: "sm",
+  lg: "default",
+};
+
 export const Button: React.FC<ButtonProps> = ({
-  children,
-  className = "",
+  className,
   variant = "primary",
   size = "md",
+  type = "button",
   ...props
 }) => {
-  const baseClasses =
-    "font-medium rounded-lg border focus:outline-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
-
-  const variantClasses = {
-    primary:
-      "text-white bg-background-ui border-background-ui hover:bg-background-ui/80 hover:border-background-ui/80 focus:ring-1 focus:ring-background-ui",
-    "primary-soft":
-      "text-text bg-logo-primary/20 border-transparent hover:bg-logo-primary/20 focus:ring-1 focus:ring-logo-primary",
-    secondary:
-      "bg-wash border-line hover:bg-logo-primary/20 hover:border-logo-primary focus:outline-none",
-    // For screens where secondary's grey fill reads as disabled (onboarding)
-    outline:
-      "text-text bg-background border-line-strong hover:border-plum focus-visible:ring-1 focus-visible:ring-logo-primary",
-    // Secondary's neutral resting look, but hover/focus use the semantic
-    // --color-warning token (theme.css) instead of the pink accent — for
-    // buttons sitting on warning surfaces like SecureInputWarning
-    warning:
-      "text-text bg-wash border-line hover:bg-warning-wash hover:border-warning focus:ring-1 focus:ring-warning",
-    danger:
-      "text-background bg-error border-error hover:bg-error/80 hover:border-error/80 focus:ring-1 focus:ring-error",
-    "danger-ghost":
-      "text-error border-transparent hover:bg-error-wash focus:bg-error-wash",
-    ghost:
-      "text-current border-transparent hover:bg-wash hover:border-logo-primary focus:bg-line",
-  };
-
-  const sizeClasses = {
-    sm: "px-2 py-1 text-xs",
-    md: "px-4 py-[5px] text-sm",
-    lg: "px-4 py-2 text-base",
-  };
-
+  const mapped = VARIANTS[variant];
   return (
-    <button
-      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+    <ShadcnButton
+      type={type}
+      variant={mapped.variant}
+      size={SIZES[size]}
+      className={cn(mapped.className, className)}
       {...props}
-    >
-      {children}
-    </button>
+    />
   );
 };

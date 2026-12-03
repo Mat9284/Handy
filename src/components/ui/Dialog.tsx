@@ -1,15 +1,13 @@
-import React, { useEffect, useId, useRef } from "react";
-import { createPortal } from "react-dom";
-import { X } from "lucide-react";
-
-const FOCUSABLE_SELECTOR = [
-  "a[href]",
-  "button:not([disabled])",
-  "textarea:not([disabled])",
-  "input:not([disabled])",
-  "select:not([disabled])",
-  "[tabindex]:not([tabindex='-1'])",
-].join(",");
+import React from "react";
+import { cn } from "@/lib/utils/cn";
+import {
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogRoot,
+  DialogTitle,
+} from "./shadcn/dialog";
 
 interface DialogProps {
   open: boolean;
@@ -28,21 +26,10 @@ interface DialogProps {
   contentFades?: boolean;
 }
 
-const isVisible = (element: HTMLElement) => {
-  const style = window.getComputedStyle(element);
-  return style.visibility !== "hidden" && style.display !== "none";
-};
+const FADE =
+  "linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 20px), transparent 100%)";
 
-const getFocusableElements = (container: HTMLElement) =>
-  Array.from(
-    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-  ).filter(
-    (element) =>
-      !element.hasAttribute("disabled") &&
-      element.getAttribute("aria-hidden") !== "true" &&
-      isVisible(element),
-  );
-
+/** A shadcn Dialog with Handy's Dialog props (focus trap, Escape and backdrop come from Radix). */
 export const Dialog: React.FC<DialogProps> = ({
   open,
   title,
@@ -55,156 +42,53 @@ export const Dialog: React.FC<DialogProps> = ({
   closeOnBackdrop = true,
   showCloseButton = true,
   initialFocusRef,
-  className = "",
-  contentClassName = "",
+  className,
+  contentClassName,
   contentFades = true,
-}) => {
-  const titleId = useId();
-  const descriptionId = useId();
-  const contentRef = useRef<HTMLDivElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    previousFocusRef.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const focusDialog = () => {
-      const fallback = contentRef.current;
-      const target = initialFocusRef?.current ?? fallback;
-      target?.focus();
-    };
-
-    const animationFrame = requestAnimationFrame(focusDialog);
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      document.body.style.overflow = previousOverflow;
-      previousFocusRef.current?.focus();
-      previousFocusRef.current = null;
-    };
-  }, [initialFocusRef, open]);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && dismissible) {
-        event.preventDefault();
-        onOpenChange(false);
-        return;
+}) => (
+  <DialogRoot
+    open={open}
+    onOpenChange={(next) => (next || dismissible) && onOpenChange(next)}
+  >
+    <DialogContent
+      closeLabel={closeLabel}
+      showCloseButton={dismissible && showCloseButton}
+      className={cn("gap-0 p-0", className)}
+      onEscapeKeyDown={(e) => !dismissible && e.preventDefault()}
+      onPointerDownOutside={(e) =>
+        (!dismissible || !closeOnBackdrop) && e.preventDefault()
       }
-
-      if (event.key !== "Tab" || !contentRef.current) return;
-
-      const focusableElements = getFocusableElements(contentRef.current);
-      if (focusableElements.length === 0) {
-        event.preventDefault();
-        contentRef.current.focus();
-        return;
+      onInteractOutside={(e) =>
+        (!dismissible || !closeOnBackdrop) && e.preventDefault()
       }
-
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-      const activeElement = document.activeElement;
-
-      if (activeElement === contentRef.current) {
-        event.preventDefault();
-        if (event.shiftKey) {
-          lastElement.focus();
-        } else {
-          firstElement.focus();
+      onOpenAutoFocus={(e) => {
+        if (initialFocusRef?.current) {
+          e.preventDefault();
+          initialFocusRef.current.focus();
         }
-      } else if (event.shiftKey && activeElement === firstElement) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [dismissible, onOpenChange, open]);
-
-  if (!open) return null;
-
-  const handleBackdropMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (
-      dismissible &&
-      closeOnBackdrop &&
-      event.target === event.currentTarget
-    ) {
-      onOpenChange(false);
-    }
-  };
-  const contentStyle: React.CSSProperties | undefined = contentFades
-    ? {
-        maskImage:
-          "linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 20px), transparent 100%)",
-        WebkitMaskImage:
-          "linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 20px), transparent 100%)",
-      }
-    : undefined;
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6"
-      onMouseDown={handleBackdropMouseDown}
+      }}
+      {...(description ? {} : { "aria-describedby": undefined })}
     >
+      <DialogHeader className="border-b border-border px-5 pt-4 pb-3 pe-12">
+        <DialogTitle className="text-base">{title}</DialogTitle>
+        {description && <DialogDescription>{description}</DialogDescription>}
+      </DialogHeader>
       <div
-        ref={contentRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={description ? descriptionId : undefined}
-        tabIndex={-1}
-        className={`flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-line bg-background shadow-xl outline-none sm:max-h-[calc(100dvh-3rem)] ${className}`}
-      >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line px-4 py-2.5">
-          <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold text-text">
-              {title}
-            </h2>
-            {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-ink-3">
-                {description}
-              </p>
-            )}
-          </div>
-          {dismissible && showCloseButton && (
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              aria-label={closeLabel}
-              className="shrink-0 cursor-pointer rounded-md border border-transparent p-1 text-ink-3 transition-colors hover:border-line hover:bg-wash hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          )}
-        </div>
-        <div
-          className={`min-h-0 overflow-y-auto px-4 pb-4 pt-3 ${contentClassName}`}
-          style={contentStyle}
-        >
-          {children}
-        </div>
-        {footer && (
-          <div className="flex shrink-0 justify-end gap-2 border-t border-line px-4 py-3">
-            {footer}
-          </div>
+        className={cn(
+          "min-h-0 overflow-y-auto px-5 pt-3 pb-4",
+          contentClassName,
         )}
+        style={
+          contentFades ? { maskImage: FADE, WebkitMaskImage: FADE } : undefined
+        }
+      >
+        {children}
       </div>
-    </div>,
-    document.body,
-  );
-};
+      {footer && (
+        <DialogFooter className="border-t border-border px-5 py-3">
+          {footer}
+        </DialogFooter>
+      )}
+    </DialogContent>
+  </DialogRoot>
+);

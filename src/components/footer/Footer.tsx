@@ -28,8 +28,8 @@ const Footer: React.FC<FooterProps> = ({ onShowHistory }) => {
   }, []);
 
   return (
-    <div className="w-full border-t border-line pt-3">
-      <div className="flex justify-between items-center text-xs px-4 pb-3 text-ink-2">
+    <div className="w-full border-t border-border bg-sidebar pt-2.5">
+      <div className="flex items-center justify-between px-4 pb-2.5 text-xs text-muted-foreground">
         <div className="flex items-center gap-4">
           <ModelSelector />
           <TranscriptionStatus onShowHistory={onShowHistory} />

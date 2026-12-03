@@ -5,6 +5,8 @@ import { SettingContainer } from "../ui/SettingContainer";
 import { ResetButton } from "../ui/ResetButton";
 import { InfoTooltip } from "../ui/InfoTooltip";
 import { Tooltip } from "../ui/Tooltip";
+import { Globe } from "lucide-react";
+import { LanguageFlag } from "../shared/LanguageFlag";
 import { LanguageDetectorDownload } from "./LanguageDetectorDownload";
 import { useSettings } from "../../hooks/useSettings";
 import { isComposingKeyEvent } from "../../lib/utils/keyboard";
@@ -30,6 +32,19 @@ interface LanguageSelectorProps {
   modelId: string;
   supportedLanguages?: string[];
 }
+
+/** The language's flag, or a globe for "auto detect". */
+const FlagOrAuto: React.FC<{ code: string }> = ({ code }) =>
+  code === "auto" ? (
+    <span
+      aria-hidden="true"
+      className="grid h-3.5 w-[21px] shrink-0 place-items-center text-muted-foreground"
+    >
+      <Globe className="size-3.5" />
+    </span>
+  ) : (
+    <LanguageFlag code={code} />
+  );
 
 export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   descriptionMode = "tooltip",
@@ -210,17 +225,20 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
-            className={`px-2 py-1 text-sm font-semibold bg-wash border border-line-strong rounded min-w-[200px] text-start flex items-center justify-between transition-all duration-150 ${
+            className={`flex h-9 min-w-[200px] items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-start text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
               isUpdating("selected_language")
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:bg-logo-primary/10 cursor-pointer hover:border-logo-primary"
+                ? "cursor-not-allowed opacity-50"
+                : "cursor-pointer hover:bg-accent/60"
             }`}
             onClick={handleToggle}
             disabled={isUpdating("selected_language")}
           >
-            <span className="truncate">{selectedLanguageName}</span>
+            <span className="flex min-w-0 items-center gap-2">
+              <FlagOrAuto code={selectedLanguage} />
+              <span className="truncate">{selectedLanguageName}</span>
+            </span>
             <svg
-              className={`w-4 h-4 ms-2 transition-transform duration-200 ${
+              className={`w-4 h-4 shrink-0 text-muted-foreground transition-transform duration-200 ${
                 isOpen ? "transform rotate-180" : ""
               }`}
               fill="none"
@@ -237,9 +255,9 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           </button>
 
           {isOpen && !isUpdating("selected_language") && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-line-strong rounded shadow-lg z-50 max-h-60 overflow-hidden">
+            <div className="absolute start-0 end-0 top-full z-50 mt-1 max-h-72 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95">
               {/* Search input */}
-              <div className="p-2 border-b border-line-strong">
+              <div className="border-b border-border p-1.5">
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -247,11 +265,11 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   onChange={handleSearchChange}
                   onKeyDown={handleKeyDown}
                   placeholder={t("settings.general.language.searchPlaceholder")}
-                  className="w-full px-2 py-1 text-sm bg-wash border border-line rounded focus:outline-none focus:ring-1 focus:ring-logo-primary focus:border-logo-primary"
+                  className="h-8 w-full rounded-sm bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground"
                 />
               </div>
 
-              <div className="max-h-48 overflow-y-auto">
+              <div className="max-h-56 overflow-y-auto p-1">
                 {filteredLanguages.length === 0 ? (
                   <div className="px-2 py-2 text-sm text-ink-3 text-center">
                     {t("settings.general.language.noResults")}
@@ -314,13 +332,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                       <button
                         key={language.value}
                         type="button"
-                        className={`w-full px-2 py-1 text-sm text-start transition-colors duration-150 ${
+                        className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm transition-colors duration-150 ${
                           selectedLanguage === language.value
-                            ? "bg-logo-primary/20 text-logo-primary font-semibold"
-                            : "hover:bg-logo-primary/10"
+                            ? "bg-primary/15 font-medium text-foreground"
+                            : "hover:bg-accent"
                         }`}
                         onClick={() => handleLanguageSelect(language.value)}
                       >
+                        <FlagOrAuto code={language.value} />
                         <span className="block truncate">{language.label}</span>
                       </button>
                     ),

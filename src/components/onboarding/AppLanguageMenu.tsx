@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Check, ChevronDown, Globe } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
+import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { SUPPORTED_LANGUAGES } from "@/i18n";
 import { cjkSubsetFont } from "@/lib/utils/cjkFont";
 
@@ -125,7 +126,7 @@ export const AppLanguageMenu: React.FC<AppLanguageMenuProps> = ({
           open ? "bg-wash text-text" : "text-ink-2"
         }`}
       >
-        <Globe size={16} aria-hidden="true" />
+        <LanguageFlag code={current.code} />
         <span>
           <Trans
             i18nKey="onboarding.welcome.menusIn"
@@ -168,7 +169,7 @@ export const AppLanguageMenu: React.FC<AppLanguageMenuProps> = ({
                 aria-selected={selected}
                 onPointerMove={() => setActive(i)}
                 onClick={() => pick(l.code)}
-                className={`grid h-[34px] cursor-pointer grid-cols-[18px_minmax(0,1fr)] items-center gap-[8px] rounded-[8px] ps-[8px] pe-[10px] text-small ${
+                className={`grid h-[34px] cursor-pointer grid-cols-[18px_21px_minmax(0,1fr)] items-center gap-[8px] rounded-[8px] ps-[8px] pe-[10px] text-small ${
                   i === active ? "bg-wash" : ""
                 }`}
               >
@@ -177,6 +178,7 @@ export const AppLanguageMenu: React.FC<AppLanguageMenuProps> = ({
                     <Check size={15} strokeWidth={2.5} aria-hidden="true" />
                   )}
                 </span>
+                <LanguageFlag code={l.code} />
                 {/* Span keeps RTL names aligned with the rest. */}
                 <span
                   className={`truncate text-text ${selected ? "font-semibold" : "font-medium"}`}

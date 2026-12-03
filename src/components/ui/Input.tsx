@@ -1,32 +1,18 @@
 import React from "react";
+import { cn } from "@/lib/utils/cn";
+import { ShadcnInput } from "./shadcn/input";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   variant?: "default" | "compact";
 }
 
 export const Input: React.FC<InputProps> = ({
-  className = "",
+  className,
   variant = "default",
-  disabled,
   ...props
-}) => {
-  const baseClasses =
-    "px-2 py-1 text-sm font-semibold bg-wash border border-line-strong rounded-md text-start transition-all duration-150";
-
-  const interactiveClasses = disabled
-    ? "opacity-60 cursor-not-allowed bg-wash border-line"
-    : "hover:bg-logo-primary/10 hover:border-logo-primary focus:outline-none focus:bg-logo-primary/20 focus:border-logo-primary";
-
-  const variantClasses = {
-    default: "px-3 py-2",
-    compact: "px-2 py-1",
-  } as const;
-
-  return (
-    <input
-      className={`${baseClasses} ${variantClasses[variant]} ${interactiveClasses} ${className}`}
-      disabled={disabled}
-      {...props}
-    />
-  );
-};
+}) => (
+  <ShadcnInput
+    className={cn(variant === "compact" && "h-8 px-2", className)}
+    {...props}
+  />
+);

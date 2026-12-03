@@ -162,6 +162,21 @@
   );
   --color-line: color-mix(in srgb, var(--color-mid-gray) 20%, transparent);
   --color-wash: color-mix(in srgb, var(--color-mid-gray) 10%, transparent);
+  /* shadcn surfaces: cards sit a touch off the window background, popovers
+     match it. Each theme can override them below. */
+  --radius: 0.625rem;
+  --color-card: color-mix(
+    in srgb,
+    var(--color-text) 2.5%,
+    var(--color-background)
+  );
+  --color-popover: var(--color-background);
+  --color-sidebar: color-mix(
+    in srgb,
+    var(--color-text) 3%,
+    var(--color-background)
+  );
+
   /* Edge of a picked card or option. */
   --color-plum-pick: color-mix(in srgb, var(--color-plum) 60%, transparent);
   /* The far end of a capture slot's breathing edge (KeySlot). */
@@ -255,6 +270,9 @@
  */
 :root[data-theme="black"] {
   --color-background: #000000;
+  --color-card: #0a0a0a;
+  --color-popover: #0a0a0a;
+  --color-sidebar: #050505;
   --color-demo-window: #0b0b0b;
   --color-mascot-line: #000000;
   --color-moss-wash: color-mix(in srgb, var(--dark-color-moss) 14%, #000000);
@@ -295,6 +313,9 @@
     #15131a;
 
   --color-background: rgba(40, 37, 46, 0.42);
+  --color-card: rgba(44, 40, 52, 0.4);
+  --color-popover: rgba(32, 29, 38, 0.78);
+  --color-sidebar: rgba(24, 22, 30, 0.35);
   --color-demo-window: rgba(255, 255, 255, 0.06);
   --color-mascot-line: var(--glass-solid);
   --color-line: rgba(255, 255, 255, 0.12);

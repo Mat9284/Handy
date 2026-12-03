@@ -1,12 +1,22 @@
-import React from "react";
-import SelectComponent from "react-select";
-import CreatableSelect from "react-select/creatable";
-import type {
-  ActionMeta,
-  Props as ReactSelectProps,
-  SingleValue,
-  StylesConfig,
-} from "react-select";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  CheckIcon,
+  ChevronsUpDownIcon,
+  Loader2,
+  PlusIcon,
+  XIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils/cn";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "./shadcn/command";
+import { Popover, PopoverContent, PopoverTrigger } from "./shadcn/popover";
 
 export type SelectOption = {
   value: string;
@@ -21,7 +31,7 @@ type BaseProps = {
   disabled?: boolean;
   isLoading?: boolean;
   isClearable?: boolean;
-  onChange: (value: string | null, action: ActionMeta<SelectOption>) => void;
+  onChange: (value: string | null) => void;
   onBlur?: () => void;
   className?: string;
   formatCreateLabel?: (input: string) => string;
@@ -39,81 +49,7 @@ type NonCreatableProps = {
 
 export type SelectProps = BaseProps & (CreatableProps | NonCreatableProps);
 
-const baseBackground = "var(--color-wash)";
-const hoverBackground =
-  "color-mix(in srgb, var(--color-logo-primary) 10%, transparent)";
-const focusBackground =
-  "color-mix(in srgb, var(--color-logo-primary) 20%, transparent)";
-const neutralBorder = "var(--color-line-strong)";
-
-const selectStyles: StylesConfig<SelectOption, false> = {
-  control: (base, state) => ({
-    ...base,
-    minHeight: 40,
-    borderRadius: 6,
-    borderColor: state.isFocused ? "var(--color-logo-primary)" : neutralBorder,
-    boxShadow: state.isFocused ? "0 0 0 1px var(--color-logo-primary)" : "none",
-    backgroundColor: state.isFocused ? focusBackground : baseBackground,
-    fontSize: "0.875rem",
-    color: "var(--color-text)",
-    transition: "all 150ms ease",
-    ":hover": {
-      borderColor: "var(--color-logo-primary)",
-      backgroundColor: hoverBackground,
-    },
-  }),
-  valueContainer: (base) => ({
-    ...base,
-    paddingInline: 10,
-    paddingBlock: 6,
-  }),
-  input: (base) => ({
-    ...base,
-    color: "var(--color-text)",
-  }),
-  singleValue: (base) => ({
-    ...base,
-    color: "var(--color-text)",
-  }),
-  dropdownIndicator: (base, state) => ({
-    ...base,
-    color: state.isFocused ? "var(--color-logo-primary)" : "var(--color-ink-3)",
-    ":hover": {
-      color: "var(--color-logo-primary)",
-    },
-  }),
-  clearIndicator: (base) => ({
-    ...base,
-    color: "var(--color-ink-3)",
-    ":hover": {
-      color: "var(--color-logo-primary)",
-    },
-  }),
-  menu: (provided) => ({
-    ...provided,
-    zIndex: 30,
-    backgroundColor: "var(--color-background)",
-    color: "var(--color-text)",
-    border: "1px solid var(--color-line)",
-    boxShadow: "0 10px 30px rgba(15, 15, 15, 0.2)",
-  }),
-  option: (base, state) => ({
-    ...base,
-    backgroundColor: state.isSelected
-      ? focusBackground
-      : state.isFocused
-        ? hoverBackground
-        : "transparent",
-    color: "var(--color-text)",
-    cursor: state.isDisabled ? "not-allowed" : base.cursor,
-    opacity: state.isDisabled ? 0.5 : 1,
-  }),
-  placeholder: (base) => ({
-    ...base,
-    color: "var(--color-ink-3)",
-  }),
-};
-
+/** A searchable shadcn combobox; with `isCreatable`, typing a value that isn't listed offers to use it. */
 export const Select: React.FC<SelectProps> = React.memo(
   ({
     value,
@@ -124,50 +60,118 @@ export const Select: React.FC<SelectProps> = React.memo(
     isClearable = true,
     onChange,
     onBlur,
-    className = "",
+    className,
     isCreatable,
-    formatCreateLabel,
+    formatCreateLabel = (input: string) => input,
     onCreateOption,
   }) => {
-    const selectValue = React.useMemo(() => {
-      if (!value) return null;
-      const existing = options.find((option) => option.value === value);
-      if (existing) return existing;
-      return { value, label: value, isDisabled: false };
-    }, [value, options]);
+    const { t } = useTranslation();
+    const [open, setOpen] = useState(false);
+    const [search, setSearch] = useState("");
 
-    const handleChange = (
-      option: SingleValue<SelectOption>,
-      action: ActionMeta<SelectOption>,
-    ) => {
-      onChange(option?.value ?? null, action);
-    };
-
-    const sharedProps: Partial<ReactSelectProps<SelectOption, false>> = {
-      className,
-      classNamePrefix: "app-select",
-      value: selectValue,
-      options,
-      onChange: handleChange,
-      placeholder,
-      isDisabled: disabled,
-      isLoading,
-      onBlur,
-      isClearable,
-      styles: selectStyles,
-    };
-
-    if (isCreatable) {
-      return (
-        <CreatableSelect<SelectOption, false>
-          {...sharedProps}
-          onCreateOption={onCreateOption}
-          formatCreateLabel={formatCreateLabel}
-        />
+    const selected = value
+      ? (options.find((option) => option.value === value) ?? {
+          value,
+          label: value,
+        })
+      : null;
+    const query = search.trim();
+    const canCreate =
+      isCreatable &&
+      query.length > 0 &&
+      !options.some(
+        (option) => option.label.toLowerCase() === query.toLowerCase(),
       );
-    }
 
-    return <SelectComponent<SelectOption, false> {...sharedProps} />;
+    const close = () => {
+      setOpen(false);
+      setSearch("");
+      onBlur?.();
+    };
+    const pick = (next: string) => {
+      onChange(next);
+      close();
+    };
+
+    return (
+      <Popover
+        open={open}
+        onOpenChange={(next) => (next ? setOpen(true) : close())}
+      >
+        <div className={cn("relative flex", className)}>
+          <PopoverTrigger asChild disabled={disabled}>
+            <button
+              type="button"
+              role="combobox"
+              aria-expanded={open}
+              className="flex h-9 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm shadow-xs transition-[color,box-shadow] outline-none hover:bg-accent/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span
+                className={cn("truncate", !selected && "text-muted-foreground")}
+              >
+                {selected?.label ?? placeholder}
+              </span>
+              <span className="flex shrink-0 items-center gap-1 text-muted-foreground">
+                {isLoading && <Loader2 className="size-4 animate-spin" />}
+                <ChevronsUpDownIcon className="size-4 opacity-60" />
+              </span>
+            </button>
+          </PopoverTrigger>
+          {isClearable && selected && !disabled && (
+            <button
+              type="button"
+              aria-label={t("common.clear")}
+              onClick={() => onChange(null)}
+              className="absolute end-8 top-1/2 grid size-5 -translate-y-1/2 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <XIcon className="size-3.5" />
+            </button>
+          )}
+        </div>
+        <PopoverContent
+          align="start"
+          className="w-(--radix-popover-trigger-width) min-w-[240px] p-0"
+        >
+          <Command>
+            <CommandInput
+              value={search}
+              onValueChange={setSearch}
+              placeholder={placeholder}
+            />
+            <CommandList>
+              {!canCreate && (
+                <CommandEmpty>{t("common.noOptionsFound")}</CommandEmpty>
+              )}
+              <CommandGroup>
+                {canCreate && (
+                  <CommandItem
+                    value={`__create__${query}`}
+                    onSelect={() => {
+                      onCreateOption?.(query);
+                      close();
+                    }}
+                  >
+                    <PlusIcon />
+                    <span className="truncate">{formatCreateLabel(query)}</span>
+                  </CommandItem>
+                )}
+                {options.map((option) => (
+                  <CommandItem
+                    key={option.value}
+                    value={option.label}
+                    disabled={option.isDisabled}
+                    onSelect={() => pick(option.value)}
+                  >
+                    <span className="flex-1 truncate">{option.label}</span>
+                    {option.value === value && <CheckIcon />}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+    );
   },
 );
 

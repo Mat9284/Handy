@@ -1,4 +1,6 @@
 import React from "react";
+import { cn } from "@/lib/utils/cn";
+import { ShadcnTextarea } from "./shadcn/input";
 
 interface TextareaProps
   extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -6,22 +8,16 @@ interface TextareaProps
 }
 
 export const Textarea: React.FC<TextareaProps> = ({
-  className = "",
+  className,
   variant = "default",
   ...props
-}) => {
-  const baseClasses =
-    "px-2 py-1 text-sm font-semibold bg-wash border border-line-strong rounded-md text-start transition-[background-color,border-color] duration-150 hover:bg-logo-primary/10 hover:border-logo-primary focus:outline-none focus:bg-logo-primary/10 focus:border-logo-primary resize-y";
-
-  const variantClasses = {
-    default: "px-3 py-2 min-h-[100px]",
-    compact: "px-2 py-1 min-h-[80px]",
-  };
-
-  return (
-    <textarea
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
-      {...props}
-    />
-  );
-};
+}) => (
+  <ShadcnTextarea
+    className={cn(
+      "resize-y",
+      variant === "compact" ? "min-h-[80px] px-2" : "min-h-[100px]",
+      className,
+    )}
+    {...props}
+  />
+);

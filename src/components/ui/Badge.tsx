@@ -1,4 +1,6 @@
 import React from "react";
+import { cn } from "@/lib/utils/cn";
+import { ShadcnBadge } from "./shadcn/badge";
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -9,20 +11,14 @@ interface BadgeProps {
 const Badge: React.FC<BadgeProps> = ({
   children,
   variant = "primary",
-  className = "",
-}) => {
-  const variantClasses = {
-    primary: "bg-logo-primary",
-    secondary: "bg-line text-ink-2",
-  };
-
-  return (
-    <span
-      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${variantClasses[variant]} ${className}`}
-    >
-      {children}
-    </span>
-  );
-};
+  className,
+}) => (
+  <ShadcnBadge
+    variant={variant === "primary" ? "default" : "secondary"}
+    className={cn("rounded-full px-2.5", className)}
+  >
+    {children}
+  </ShadcnBadge>
+);
 
 export default Badge;

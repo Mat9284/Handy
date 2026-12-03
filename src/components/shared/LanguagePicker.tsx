@@ -9,6 +9,7 @@ import {
   type Language,
 } from "@/lib/constants/languages";
 import { cjkSubsetFont } from "@/lib/utils/cjkFont";
+import { LanguageFlag } from "./LanguageFlag";
 
 /** Spoken-language picker pieces shared by onboarding's Welcome and the Preferred Languages setting. */
 
@@ -48,13 +49,16 @@ export const LanguageChip: React.FC<LanguageChipProps> = ({
 }) => {
   const { native } = getLanguage(code);
   const name = (
-    <bdi lang={code} className={cjkSubsetFont(native)}>
-      {native}
-    </bdi>
+    <>
+      <LanguageFlag code={code} className="h-3 w-[18px]" />
+      <bdi lang={code} className={cjkSubsetFont(native)}>
+        {native}
+      </bdi>
+    </>
   );
   if (variant === "soft") {
     const soft =
-      "inline-flex h-[26px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-wash text-xs font-medium text-text";
+      "inline-flex h-[26px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-wash text-xs font-medium text-text";
     if (locked) return <span className={`${soft} px-2.5`}>{name}</span>;
     return (
       <button
@@ -73,7 +77,7 @@ export const LanguageChip: React.FC<LanguageChipProps> = ({
   }
   if (locked)
     return (
-      <span className="inline-flex h-[28px] items-center rounded-full border-[1.5px] border-line-strong bg-background px-[12px] text-small font-semibold text-text">
+      <span className="inline-flex h-[28px] items-center gap-[6px] rounded-full border-[1.5px] border-line-strong bg-background px-[12px] text-small font-semibold text-text">
         {name}
       </span>
     );
@@ -115,21 +119,24 @@ export const LanguageOption: React.FC<LanguageOptionProps> = ({
   <button
     type="button"
     onClick={onPick}
-    className={`flex h-[46px] cursor-pointer flex-col justify-center rounded-[9px] px-[12px] text-start leading-[1.25] hover:bg-wash ${
+    className={`flex h-[46px] cursor-pointer items-center gap-[10px] rounded-[9px] px-[12px] text-start leading-[1.25] hover:bg-wash ${
       highlighted
         ? "border-[1.5px] border-line-strong bg-wash"
         : "border border-transparent"
     }`}
   >
-    <b
-      lang={language.code}
-      className={`font-semibold ${cjkSubsetFont(language.native) ?? ""}`}
-    >
-      {language.native}
-    </b>
-    <small className="text-label text-ink-3">
-      {language.native !== name ? name : "\u00a0"}
-    </small>
+    <LanguageFlag code={language.code} />
+    <span className="flex min-w-0 flex-col">
+      <b
+        lang={language.code}
+        className={`truncate font-semibold ${cjkSubsetFont(language.native) ?? ""}`}
+      >
+        {language.native}
+      </b>
+      <small className="truncate text-label text-ink-3">
+        {language.native !== name ? name : " "}
+      </small>
+    </span>
   </button>
 );
 

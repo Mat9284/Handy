@@ -1,4 +1,5 @@
 import React from "react";
+import { Card, CardDescription, CardHeader, CardTitle } from "./shadcn/card";
 
 interface SettingsGroupProps {
   title?: string;
@@ -6,26 +7,23 @@ interface SettingsGroupProps {
   children: React.ReactNode;
 }
 
+/** A titled shadcn Card of settings rows, split by hairlines. */
 export const SettingsGroup: React.FC<SettingsGroupProps> = ({
   title,
   description,
   children,
-}) => {
-  return (
-    <div className="space-y-2">
-      {title && (
-        <div className="px-4">
-          <h2 className="text-xs font-medium text-ink-3 uppercase tracking-wide">
-            {title}
-          </h2>
-          {description && (
-            <p className="text-xs text-ink-3 mt-1">{description}</p>
-          )}
-        </div>
-      )}
-      <div className="bg-background border border-line rounded-lg overflow-visible">
-        <div className="divide-y divide-line">{children}</div>
-      </div>
-    </div>
-  );
-};
+}) => (
+  <section className="space-y-2.5">
+    {title && (
+      <CardHeader>
+        <CardTitle className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          {title}
+        </CardTitle>
+        {description && <CardDescription>{description}</CardDescription>}
+      </CardHeader>
+    )}
+    <Card className="overflow-visible py-1">
+      <div className="divide-y divide-border">{children}</div>
+    </Card>
+  </section>
+);

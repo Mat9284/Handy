@@ -1,6 +1,7 @@
 /* Scope class detection to src/: scanning the project root walks Rust build
    output and made the first dev CSS compile take ~16s. */
 @import "tailwindcss" source(".");
+@import "tw-animate-css";
 @import "./styles/theme.css";
 
 /* Register the shared color tokens (src/styles/theme.css) as Tailwind
@@ -25,6 +26,32 @@
   --color-ink-3: var(--color-ink-3);
   --color-line: var(--color-line);
   --color-line-strong: var(--color-line-strong);
+
+  /* shadcn/ui tokens, mapped onto Handy's palette so every theme (light, dark,
+     black, glass) restyles the shadcn components too. */
+  --color-foreground: var(--color-text);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-text);
+  --color-popover: var(--color-popover);
+  --color-popover-foreground: var(--color-text);
+  --color-primary: var(--color-background-ui);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-wash);
+  --color-secondary-foreground: var(--color-text);
+  --color-muted: var(--color-wash);
+  --color-muted-foreground: var(--color-ink-3);
+  --color-accent: var(--color-wash);
+  --color-accent-foreground: var(--color-text);
+  --color-destructive: var(--color-error);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line-strong);
+  --color-ring: var(--color-logo-primary);
+  --color-sidebar: var(--color-sidebar);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* Noto Sans CJK subset (see src/lib/utils/cjkFont.ts): Windows' CJK fonts
@@ -231,7 +258,10 @@
   background: transparent;
 }
 
-:root[data-theme="glass"] .bg-background {
+:root[data-theme="glass"] .bg-background,
+:root[data-theme="glass"] .bg-card,
+:root[data-theme="glass"] .bg-popover,
+:root[data-theme="glass"] .bg-sidebar {
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
   box-shadow:

@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { SettingContainer } from "./SettingContainer";
 import { ResetButton } from "./ResetButton";
+import { ShadcnSlider } from "./shadcn/slider";
 
 interface SliderProps {
   value: number;
@@ -37,10 +38,6 @@ export const Slider: React.FC<SliderProps> = ({
   isResetting = false,
 }) => {
   const { t } = useTranslation();
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onChange(parseFloat(e.target.value));
-  };
-
   return (
     <SettingContainer
       title={label}
@@ -51,25 +48,19 @@ export const Slider: React.FC<SliderProps> = ({
       disabled={disabled}
     >
       <div className="w-full">
-        <div className="flex items-center space-x-1 h-6">
-          <input
-            type="range"
+        <div className="flex h-6 items-center gap-3">
+          <ShadcnSlider
             aria-label={label}
             min={min}
             max={max}
             step={step}
-            value={value}
-            onChange={handleChange}
+            value={[value]}
+            onValueChange={([next]) => onChange(next)}
             disabled={disabled}
-            className="flex-grow h-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-logo-primary disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{
-              background: `linear-gradient(to right, var(--color-background-ui) ${
-                ((value - min) / (max - min)) * 100
-              }%, var(--color-line) ${((value - min) / (max - min)) * 100}%)`,
-            }}
+            className="flex-grow"
           />
           {showValue && (
-            <span className="text-sm font-medium text-text w-12 text-end">
+            <span className="w-12 text-end text-sm font-medium tabular-nums text-muted-foreground">
               {formatValue(value)}
             </span>
           )}
