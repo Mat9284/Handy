@@ -976,7 +976,9 @@
     "options": {
       "system": "Sistem",
       "light": "Açık",
-      "dark": "Koyu"
+      "dark": "Koyu",
+      "black": "Siyah",
+      "glass": "Cam"
     }
   },
   "overlay": {

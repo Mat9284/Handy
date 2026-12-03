@@ -976,7 +976,9 @@
     "options": {
       "system": "ตามระบบ",
       "light": "สว่าง",
-      "dark": "มืด"
+      "dark": "มืด",
+      "black": "ดำ",
+      "glass": "กระจก"
     }
   },
   "overlay": {

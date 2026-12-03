@@ -976,7 +976,9 @@
     "options": {
       "system": "Sistem",
       "light": "Terang",
-      "dark": "Gelap"
+      "dark": "Gelap",
+      "black": "Hitam",
+      "glass": "Kaca"
     }
   },
   "overlay": {

@@ -976,7 +976,9 @@
     "options": {
       "system": "Rendszer",
       "light": "Világos",
-      "dark": "Sötét"
+      "dark": "Sötét",
+      "black": "Fekete",
+      "glass": "Üveg"
     }
   },
   "overlay": {

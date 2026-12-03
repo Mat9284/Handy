@@ -976,7 +976,9 @@
     "options": {
       "system": "מערכת",
       "light": "בהיר",
-      "dark": "כהה"
+      "dark": "כהה",
+      "black": "שחור",
+      "glass": "זכוכית"
     }
   },
   "overlay": {

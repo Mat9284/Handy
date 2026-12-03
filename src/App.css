@@ -210,8 +210,33 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+:root[data-theme="black"],
+:root[data-theme="glass"] {
   color-scheme: dark;
+}
+
+:root[data-theme="black"] {
+  --color-log-surface: #0b0b0b;
+}
+
+/* Glass: paint the gradient behind the whole window, then frost every surface
+   that uses the (translucent) app background so it blurs what's under it. */
+:root[data-theme="glass"] {
+  --color-log-surface: rgba(0, 0, 0, 0.35);
+  background: var(--glass-wallpaper) fixed;
+}
+
+:root[data-theme="glass"] body {
+  background: transparent;
+}
+
+:root[data-theme="glass"] .bg-background {
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 8px 24px -12px rgba(0, 0, 0, 0.45);
 }
 
 .container {

@@ -976,7 +976,9 @@
     "options": {
       "system": "Systém",
       "light": "Světlý",
-      "dark": "Tmavý"
+      "dark": "Tmavý",
+      "black": "Černý",
+      "glass": "Sklo"
     }
   },
   "overlay": {

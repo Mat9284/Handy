@@ -1501,9 +1501,11 @@ export type StreamTextEvent = { committed: string; tentative: string }
 export type StreamWorkKind = "transcribing" | "polishing"
 /**
  * UI appearance mode. `System` follows the OS `prefers-color-scheme`; `Light`
- * and `Dark` force one of the two palettes Handy already ships.
+ * and `Dark` force one of the two palettes Handy already ships. `Black` is the
+ * dark palette on a pure black background (for OLED screens) and `Glass` is a
+ * dark, frosted-glass look over a soft gradient.
  */
-export type Theme = "system" | "light" | "dark"
+export type Theme = "system" | "light" | "dark" | "black" | "glass"
 export type TranscribeAcceleratorSetting = "auto" | "cpu" | "gpu"
 /**
  * Emitted when a dictation finishes (not on cancel); onboarding uses it to measure speed.

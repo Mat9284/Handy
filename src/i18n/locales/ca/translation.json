@@ -976,7 +976,9 @@
     "options": {
       "system": "Sistema",
       "light": "Clar",
-      "dark": "Fosc"
+      "dark": "Fosc",
+      "black": "Negre",
+      "glass": "Vidre"
     }
   },
   "overlay": {

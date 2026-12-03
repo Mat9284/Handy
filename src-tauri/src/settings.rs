@@ -311,13 +311,17 @@ impl SoundTheme {
 }
 
 /// UI appearance mode. `System` follows the OS `prefers-color-scheme`; `Light`
-/// and `Dark` force one of the two palettes Handy already ships.
+/// and `Dark` force one of the two palettes Handy already ships. `Black` is the
+/// dark palette on a pure black background (for OLED screens) and `Glass` is a
+/// dark, frosted-glass look over a soft gradient.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum Theme {
     System,
     Light,
     Dark,
+    Black,
+    Glass,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type, Default)]

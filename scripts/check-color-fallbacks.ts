@@ -41,7 +41,14 @@ function parse(css: string, decls: Decl[]) {
           next.osDark = true;
         else if (prelude === ":root") nextSel = ":root";
         else {
-          const m = prelude.match(/^:root\[data-theme="(light|dark)"\]$/);
+          // A selector list such as `[data-theme="dark"], [data-theme="black"]`
+          // counts for the light/dark theme it names; other themes aren't checked.
+          const attrs = prelude
+            .split(",")
+            .map((s) => s.trim().match(/^:root\[data-theme="([\w-]+)"\]$/));
+          const m = attrs.every(Boolean)
+            ? attrs.find((a) => a![1] === "light" || a![1] === "dark")
+            : null;
           if (m) {
             next.attr = m[1] as Theme;
             nextSel = ":root";
