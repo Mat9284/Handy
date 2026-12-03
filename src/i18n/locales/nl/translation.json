@@ -976,7 +976,9 @@
     "options": {
       "system": "Systeem",
       "light": "Licht",
-      "dark": "Donker"
+      "dark": "Donker",
+      "black": "Zwart",
+      "glass": "Glas"
     }
   },
   "overlay": {

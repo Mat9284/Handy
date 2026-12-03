@@ -96,6 +96,12 @@
   margin: 0;
 }
 
+/* Glass's app background is see-through, and the overlay floats over other
+   apps with nothing of ours behind it to blur, so use its solid tint here. */
+:root[data-theme="glass"] {
+  --s-surface: color-mix(in srgb, var(--glass-solid) 96%, transparent);
+}
+
 /* Shared base card. Flat: theme surface + hairline border, no shadow or blur. */
 .scard {
   width: var(--ov-pill-w);

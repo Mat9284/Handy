@@ -10,6 +10,9 @@ import { commands, type Theme } from "@/bindings";
  *    governs (the historical behaviour).
  *  - `light` / `dark` set `data-theme` on the document root, whose
  *    higher-specificity CSS selectors win over the media query.
+ *  - `black` / `glass` are variants of the dark palette: pure black for OLED
+ *    screens, and frosted translucent surfaces over a gradient (see theme.css
+ *    and App.css).
  *
  * The choice is persisted in `AppSettings` (source of truth) and mirrored to
  * localStorage so it can be applied synchronously on boot, before React mounts,
@@ -18,10 +21,16 @@ import { commands, type Theme } from "@/bindings";
 
 export const THEME_STORAGE_KEY = "handy.theme";
 
-export const THEME_OPTIONS: Theme[] = ["system", "light", "dark"];
+export const THEME_OPTIONS: Theme[] = [
+  "system",
+  "light",
+  "dark",
+  "black",
+  "glass",
+];
 
 const isTheme = (value: unknown): value is Theme =>
-  value === "system" || value === "light" || value === "dark";
+  THEME_OPTIONS.includes(value as Theme);
 
 /** Apply a theme to the document root and remember it for the next launch. */
 export const applyTheme = (theme: Theme): void => {

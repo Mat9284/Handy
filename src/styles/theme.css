@@ -221,7 +221,9 @@
   --color-error-wash: var(--light-color-error-wash);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+:root[data-theme="black"],
+:root[data-theme="glass"] {
   --color-text: var(--dark-color-text);
   --color-background: var(--dark-color-background);
   --color-logo-primary: var(--dark-color-logo-primary);
@@ -241,4 +243,72 @@
   --color-moss-wash: var(--dark-color-moss-wash);
   --color-warning-wash: var(--dark-color-warning-wash);
   --color-error-wash: var(--dark-color-error-wash);
+}
+
+/*
+ * Black: the dark palette on a pure black background, for OLED screens. The
+ * washes and mascot outline are rebuilt against black so they don't carry the
+ * dark theme's warm grey.
+ */
+:root[data-theme="black"] {
+  --color-background: #000000;
+  --color-demo-window: #0b0b0b;
+  --color-mascot-line: #000000;
+  --color-moss-wash: color-mix(in srgb, var(--dark-color-moss) 14%, #000000);
+  --color-warning-wash: color-mix(
+    in srgb,
+    var(--dark-color-warning) 14%,
+    #000000
+  );
+  --color-error-wash: color-mix(in srgb, var(--dark-color-error) 14%, #000000);
+}
+
+/*
+ * Glass: the dark palette with frosted, translucent surfaces over a soft
+ * gradient. `--color-background` is see-through here, so anything painted with
+ * it picks up the blur and gradient behind it (see the glass rules in App.css).
+ * `--glass-solid` is the opaque fallback for windows with nothing behind them
+ * to blur, such as the recording overlay.
+ */
+:root[data-theme="glass"] {
+  --glass-solid: #1d1b22;
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-wallpaper:
+    radial-gradient(
+      90% 70% at 100% 100%,
+      color-mix(in srgb, var(--dark-color-logo-primary) 34%, #15131a) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      80% 70% at 0% 0%,
+      color-mix(in srgb, #7c68c0 42%, #15131a) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      60% 50% at 85% 10%,
+      color-mix(in srgb, #4fa3c7 22%, #15131a) 0%,
+      transparent 70%
+    ),
+    #15131a;
+
+  --color-background: rgba(40, 37, 46, 0.42);
+  --color-demo-window: rgba(255, 255, 255, 0.06);
+  --color-mascot-line: var(--glass-solid);
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-wash: rgba(255, 255, 255, 0.07);
+  --color-moss-wash: color-mix(
+    in srgb,
+    var(--dark-color-moss) 18%,
+    transparent
+  );
+  --color-warning-wash: color-mix(
+    in srgb,
+    var(--dark-color-warning) 18%,
+    transparent
+  );
+  --color-error-wash: color-mix(
+    in srgb,
+    var(--dark-color-error) 18%,
+    transparent
+  );
 }

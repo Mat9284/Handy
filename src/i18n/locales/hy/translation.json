@@ -976,7 +976,9 @@
     "options": {
       "system": "Համակարգային",
       "light": "Բաց",
-      "dark": "Մուգ"
+      "dark": "Մուգ",
+      "black": "Սև",
+      "glass": "Ապակի"
     }
   },
   "overlay": {

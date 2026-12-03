@@ -976,7 +976,9 @@
     "options": {
       "system": "システム",
       "light": "ライト",
-      "dark": "ダーク"
+      "dark": "ダーク",
+      "black": "ブラック",
+      "glass": "ガラス"
     }
   },
   "overlay": {

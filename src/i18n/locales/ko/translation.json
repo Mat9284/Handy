@@ -976,7 +976,9 @@
     "options": {
       "system": "시스템",
       "light": "밝게",
-      "dark": "어둡게"
+      "dark": "어둡게",
+      "black": "블랙",
+      "glass": "글래스"
     }
   },
   "overlay": {

@@ -976,7 +976,9 @@
     "options": {
       "system": "跟随系统",
       "light": "浅色",
-      "dark": "深色"
+      "dark": "深色",
+      "black": "纯黑",
+      "glass": "玻璃"
     }
   },
   "overlay": {

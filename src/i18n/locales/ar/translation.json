@@ -976,7 +976,9 @@
     "options": {
       "system": "النظام",
       "light": "فاتح",
-      "dark": "داكن"
+      "dark": "داكن",
+      "black": "أسود",
+      "glass": "زجاجي"
     }
   },
   "overlay": {

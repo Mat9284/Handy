@@ -976,7 +976,9 @@
     "options": {
       "system": "Hệ thống",
       "light": "Sáng",
-      "dark": "Tối"
+      "dark": "Tối",
+      "black": "Đen",
+      "glass": "Kính"
     }
   },
   "overlay": {
