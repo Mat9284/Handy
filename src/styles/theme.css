@@ -165,6 +165,8 @@
   /* shadcn surfaces: cards sit a touch off the window background, popovers
      match it. Each theme can override them below. */
   --radius: 0.625rem;
+  /* Text on a primary (white-in-dark, black-in-light) button. */
+  --color-primary-fg: var(--light-color-background);
   --color-card: color-mix(
     in srgb,
     var(--color-text) 2.5%,
@@ -185,6 +187,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --color-primary-fg: #121212;
     --color-text: var(--dark-color-text);
     --color-background: var(--dark-color-background);
     --color-logo-primary: var(--dark-color-logo-primary);
@@ -218,6 +221,7 @@
  * the settings window and the recording overlay alike — honours the override.
  */
 :root[data-theme="light"] {
+  --color-primary-fg: var(--light-color-background);
   --color-text: var(--light-color-text);
   --color-background: var(--light-color-background);
   --color-logo-primary: var(--light-color-logo-primary);
@@ -242,6 +246,7 @@
 :root[data-theme="dark"],
 :root[data-theme="black"],
 :root[data-theme="glass"] {
+  --color-primary-fg: #121212;
   --color-text: var(--dark-color-text);
   --color-background: var(--dark-color-background);
   --color-logo-primary: var(--dark-color-logo-primary);

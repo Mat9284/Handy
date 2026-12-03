@@ -24,7 +24,7 @@ const VARIANTS: Record<
   primary: { variant: "default" },
   "primary-soft": {
     variant: "ghost",
-    className: "bg-primary/15 text-foreground hover:bg-primary/25",
+    className: "bg-accent text-foreground hover:bg-accent/70",
   },
   secondary: { variant: "secondary" },
   outline: { variant: "outline" },

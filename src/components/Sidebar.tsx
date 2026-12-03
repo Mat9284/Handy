@@ -111,7 +111,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 data-active={isActive}
                 className={cn(
                   "flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-start text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                  "data-[active=true]:bg-primary/15 data-[active=true]:text-foreground data-[active=true]:shadow-[inset_2px_0_0_var(--color-primary)] rtl:data-[active=true]:shadow-[inset_-2px_0_0_var(--color-primary)]",
+                  "data-[active=true]:bg-accent data-[active=true]:text-foreground",
                 )}
                 onClick={() => onSectionChange(section.id)}
               >

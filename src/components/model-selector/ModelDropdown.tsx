@@ -55,9 +55,7 @@ const ModelDropdown: React.FC<ModelDropdownProps> = ({
                   ? "opacity-50 cursor-not-allowed"
                   : "hover:bg-wash cursor-pointer"
               } ${
-                currentModelId === model.id
-                  ? "bg-logo-primary/10 text-logo-primary"
-                  : ""
+                currentModelId === model.id ? "bg-accent text-foreground" : ""
               }`}
             >
               <div className="flex items-center justify-between">

@@ -34,8 +34,8 @@
   --color-card-foreground: var(--color-text);
   --color-popover: var(--color-popover);
   --color-popover-foreground: var(--color-text);
-  --color-primary: var(--color-background-ui);
-  --color-primary-foreground: #ffffff;
+  --color-primary: var(--color-text);
+  --color-primary-foreground: var(--color-primary-fg);
   --color-secondary: var(--color-wash);
   --color-secondary-foreground: var(--color-text);
   --color-muted: var(--color-wash);
@@ -45,7 +45,7 @@
   --color-destructive: var(--color-error);
   --color-border: var(--color-line);
   --color-input: var(--color-line-strong);
-  --color-ring: var(--color-logo-primary);
+  --color-ring: var(--color-ink-3);
   --color-sidebar: var(--color-sidebar);
 
   --radius-sm: calc(var(--radius) - 4px);

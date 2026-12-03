@@ -303,7 +303,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                           <button
                             type="button"
                             onClick={detector.download}
-                            className="group flex w-full items-center justify-between gap-2 px-2 py-1 text-sm text-ink-3 transition-colors duration-150 hover:bg-logo-primary/10 hover:text-text"
+                            className="group flex w-full items-center justify-between gap-2 px-2 py-1 text-sm text-ink-3 transition-colors duration-150 hover:bg-accent hover:text-text"
                           >
                             <span className="truncate">{language.label}</span>
                             <LanguageDetectorDownload
@@ -334,7 +334,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                         type="button"
                         className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm transition-colors duration-150 ${
                           selectedLanguage === language.value
-                            ? "bg-primary/15 font-medium text-foreground"
+                            ? "bg-accent font-medium text-foreground"
                             : "hover:bg-accent"
                         }`}
                         onClick={() => handleLanguageSelect(language.value)}
