@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { buttonVariants } from "../../ui/shadcn/button";
 import { useTranslation } from "react-i18next";
 import { commands, type KeyboardDiagnosticReport } from "@/bindings";
 import { useOsType } from "../../../hooks/useOsType";
@@ -84,7 +85,7 @@ export const KeyboardDiagnostic: React.FC = () => {
         <button
           onClick={runDiagnostic}
           disabled={running}
-          className="px-2 py-1 text-sm font-semibold bg-wash border border-line-strong hover:bg-accent rounded cursor-pointer hover:border-ink-3 disabled:opacity-50 disabled:cursor-default whitespace-nowrap"
+          className={buttonVariants({ variant: "outline", size: "sm" })}
         >
           {t("settings.debug.keyboardDiagnostic.run")}
         </button>

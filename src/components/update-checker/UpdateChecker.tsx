@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { buttonVariants } from "../ui/shadcn/button";
 import { useTranslation } from "react-i18next";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
@@ -221,13 +222,13 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
             </p>
             <div className="flex gap-2 justify-end">
               <button
-                className="px-3 py-1.5 text-sm rounded border border-line hover:bg-wash transition-colors"
+                className={buttonVariants({ variant: "outline", size: "sm" })}
                 onClick={() => setShowPortableUpdateDialog(false)}
               >
                 {t("common.close")}
               </button>
               <button
-                className="px-3 py-1.5 text-sm rounded bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                className={buttonVariants({ size: "sm" })}
                 onClick={() => {
                   openUrl(portableInstallerUrl);
                   setShowPortableUpdateDialog(false);
@@ -248,7 +249,7 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
             disabled={isUpdateDisabled}
             className={`transition-colors disabled:opacity-50 tabular-nums ${
               updateAvailable
-                ? "text-logo-primary hover:text-logo-primary font-medium"
+                ? "text-logo-primary hover:text-foreground font-medium"
                 : "text-ink-2 hover:text-text"
             }`}
           >
