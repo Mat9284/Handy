@@ -1503,7 +1503,7 @@ export type StreamWorkKind = "transcribing" | "polishing"
  * UI appearance mode. `System` follows the OS `prefers-color-scheme`; `Light`
  * and `Dark` force one of the two palettes Handy already ships. `Black` is the
  * dark palette on a pure black background (for OLED screens) and `Glass` is a
- * dark, frosted-glass look over a soft gradient.
+ * light, frosted-glass look over a wallpaper that follows the page.
  */
 export type Theme = "system" | "light" | "dark" | "black" | "glass"
 export type TranscribeAcceleratorSetting = "auto" | "cpu" | "gpu"

@@ -35,6 +35,7 @@ import { useSettingsStore } from "./stores/settingsStore";
 import { commands } from "@/bindings";
 import { deleteRetiredModel } from "@/lib/models/retired";
 import { NoticePanel } from "@/components/notices/NoticePanel";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { getLanguageDirection, initializeRTL } from "@/lib/utils/rtl";
 
 // flow is first-run onboarding; the rest are single screens for returning users.
@@ -98,6 +99,11 @@ function App() {
   // Reset the scroll position whenever the active section changes.
   useLayoutEffect(() => {
     settingsScrollRef.current?.scrollTo({ top: 0 });
+  }, [currentSection]);
+
+  // The Glass theme colors its wallpaper by page (see theme.css).
+  useEffect(() => {
+    document.documentElement.dataset.section = currentSection;
   }, [currentSection]);
 
   useEffect(() => {
@@ -358,6 +364,7 @@ function App() {
 
   return (
     <>
+      <GlassBackdrop />
       {content}
       <NoticePanel />
     </>

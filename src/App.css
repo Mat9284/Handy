@@ -233,13 +233,13 @@
   color-scheme: light dark;
 }
 
-:root[data-theme="light"] {
+:root[data-theme="light"],
+:root[data-theme="glass"] {
   color-scheme: light;
 }
 
 :root[data-theme="dark"],
-:root[data-theme="black"],
-:root[data-theme="glass"] {
+:root[data-theme="black"] {
   color-scheme: dark;
 }
 
@@ -247,11 +247,17 @@
   --color-log-surface: #0b0b0b;
 }
 
-/* Glass: paint the gradient behind the whole window, then frost every surface
-   that uses the (translucent) app background so it blurs what's under it. */
+/* Glass: paint the wallpaper behind the whole window, draw the ribbons over
+   it (GlassBackdrop), then frost every surface that uses the translucent app
+   background so it blurs what's under it. Switching pages fades the wallpaper
+   and ribbons to that page's colors. */
 :root[data-theme="glass"] {
-  --color-log-surface: rgba(0, 0, 0, 0.35);
+  --color-log-surface: rgba(255, 255, 255, 0.55);
   background: var(--glass-wallpaper) fixed;
+  transition:
+    --glass-sky 0.9s ease,
+    --glass-a 0.9s ease,
+    --glass-b 0.9s ease;
 }
 
 :root[data-theme="glass"] body {
@@ -262,11 +268,65 @@
 :root[data-theme="glass"] .bg-card,
 :root[data-theme="glass"] .bg-popover,
 :root[data-theme="glass"] .bg-sidebar {
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
-    0 8px 24px -12px rgba(0, 0, 0, 0.45);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 10px 30px -14px rgba(30, 50, 110, 0.35);
+}
+
+.glass-backdrop {
+  display: none;
+}
+
+:root[data-theme="glass"] .glass-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glass-ribbons {
+  width: 100%;
+  height: 100%;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Each page swings the ribbons to a new spot as well as a new color. */
+:root[data-section="history"] .glass-ribbons {
+  transform: translateY(-8%) rotate(-6deg) scale(1.05);
+}
+:root[data-section="models"] .glass-ribbons {
+  transform: translateY(10%) rotate(5deg) scale(1.1);
+}
+:root[data-section="advanced"] .glass-ribbons {
+  transform: translateX(-6%) rotate(-12deg) scale(1.15);
+}
+:root[data-section="postprocessing"] .glass-ribbons {
+  transform: translateY(-14%) rotate(8deg) scale(1.05);
+}
+:root[data-section="debug"] .glass-ribbons {
+  transform: translateY(6%) rotate(-3deg) scale(0.95);
+}
+:root[data-section="about"] .glass-ribbons {
+  transform: translateX(6%) rotate(12deg) scale(1.1);
+}
+
+.glass-ribbon-a {
+  stop-color: var(--glass-a);
+}
+.glass-ribbon-b {
+  stop-color: var(--glass-b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="glass"],
+  .glass-ribbons {
+    transition: none;
+  }
 }
 
 .container {

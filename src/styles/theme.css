@@ -220,7 +220,9 @@
  * Lives here (not in App.css) so every window that imports the shared palette —
  * the settings window and the recording overlay alike — honours the override.
  */
-:root[data-theme="light"] {
+/* Glass is built on the light palette (see the Glass block below). */
+:root[data-theme="light"],
+:root[data-theme="glass"] {
   --color-primary-fg: var(--light-color-background);
   --color-text: var(--light-color-text);
   --color-background: var(--light-color-background);
@@ -244,8 +246,7 @@
 }
 
 :root[data-theme="dark"],
-:root[data-theme="black"],
-:root[data-theme="glass"] {
+:root[data-theme="black"] {
   --color-primary-fg: #121212;
   --color-text: var(--dark-color-text);
   --color-background: var(--dark-color-background);
@@ -290,56 +291,99 @@
 }
 
 /*
- * Glass: the dark palette with frosted, translucent surfaces over a soft
- * gradient. `--color-background` is see-through here, so anything painted with
- * it picks up the blur and gradient behind it (see the glass rules in App.css).
- * `--glass-solid` is the opaque fallback for windows with nothing behind them
- * to blur, such as the recording overlay.
+ * Glass: the light palette as frosted, translucent panes over a soft pastel
+ * wallpaper with glossy ribbons (drawn by GlassBackdrop). `--color-background`
+ * is see-through here, so anything painted with it blurs what's behind it (see
+ * the glass rules in App.css). `--glass-solid` is the opaque stand-in for
+ * windows with nothing behind them to blur, such as the recording overlay.
+ *
+ * The wallpaper follows the page: App sets `data-section` on the root and each
+ * page picks its own three colors below; App.css animates the change.
  */
-:root[data-theme="glass"] {
-  --glass-solid: #1d1b22;
-  --glass-highlight: rgba(255, 255, 255, 0.14);
-  --glass-wallpaper:
-    radial-gradient(
-      90% 70% at 100% 100%,
-      color-mix(in srgb, var(--dark-color-logo-primary) 34%, #15131a) 0%,
-      transparent 65%
-    ),
-    radial-gradient(
-      80% 70% at 0% 0%,
-      color-mix(in srgb, #7c68c0 42%, #15131a) 0%,
-      transparent 65%
-    ),
-    radial-gradient(
-      60% 50% at 85% 10%,
-      color-mix(in srgb, #4fa3c7 22%, #15131a) 0%,
-      transparent 70%
-    ),
-    #15131a;
+@property --glass-sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e4ecfb;
+}
+@property --glass-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2f6bff;
+}
+@property --glass-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8fb4ff;
+}
 
-  --color-background: rgba(40, 37, 46, 0.42);
-  --color-card: rgba(44, 40, 52, 0.4);
-  --color-popover: rgba(32, 29, 38, 0.78);
-  --color-sidebar: rgba(24, 22, 30, 0.35);
-  --color-demo-window: rgba(255, 255, 255, 0.06);
+:root[data-theme="glass"] {
+  /* General, and the default for any page without its own colors. */
+  --glass-sky: #e4ecfb;
+  --glass-a: #2f6bff;
+  --glass-b: #8fb4ff;
+
+  --glass-solid: #eef2fb;
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-wallpaper:
+    radial-gradient(70% 55% at 100% 0%, var(--glass-b) 0%, transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, var(--glass-b) 0%, transparent 70%),
+    var(--glass-sky);
+
+  --color-background: rgba(255, 255, 255, 0.4);
+  --color-card: rgba(255, 255, 255, 0.45);
+  --color-popover: rgba(248, 250, 255, 0.82);
+  --color-sidebar: rgba(255, 255, 255, 0.28);
+  --color-demo-window: rgba(255, 255, 255, 0.5);
   --color-mascot-line: var(--glass-solid);
-  --color-line: rgba(255, 255, 255, 0.12);
-  --color-wash: rgba(255, 255, 255, 0.07);
+  --color-line: rgba(255, 255, 255, 0.75);
+  --color-line-strong: rgba(20, 30, 60, 0.35);
+  --color-wash: rgba(255, 255, 255, 0.45);
   --color-moss-wash: color-mix(
     in srgb,
-    var(--dark-color-moss) 18%,
+    var(--light-color-moss) 14%,
     transparent
   );
   --color-warning-wash: color-mix(
     in srgb,
-    var(--dark-color-warning) 18%,
+    var(--light-color-warning) 14%,
     transparent
   );
   --color-error-wash: color-mix(
     in srgb,
-    var(--dark-color-error) 18%,
+    var(--light-color-error) 14%,
     transparent
   );
+}
+
+:root[data-theme="glass"][data-section="history"] {
+  --glass-sky: #ece8fb;
+  --glass-a: #7b5cff;
+  --glass-b: #b9a8ff;
+}
+:root[data-theme="glass"][data-section="models"] {
+  --glass-sky: #e2f3f4;
+  --glass-a: #0fa3b1;
+  --glass-b: #8fdbe0;
+}
+:root[data-theme="glass"][data-section="advanced"] {
+  --glass-sky: #e6e9f6;
+  --glass-a: #4b5fd6;
+  --glass-b: #a3aeec;
+}
+:root[data-theme="glass"][data-section="postprocessing"] {
+  --glass-sky: #f8e9f0;
+  --glass-a: #e0529c;
+  --glass-b: #f5a8cb;
+}
+:root[data-theme="glass"][data-section="debug"] {
+  --glass-sky: #f8f0e3;
+  --glass-a: #e08a1e;
+  --glass-b: #f4c47e;
+}
+:root[data-theme="glass"][data-section="about"] {
+  --glass-sky: #e3f1fb;
+  --glass-a: #1e90e0;
+  --glass-b: #93ccf3;
 }
 
 /* No color-mix() in old WebKit (macOS 10.15–12): these tokens resolve to
@@ -401,10 +445,14 @@
     }
   }
 
-  :root[data-theme="light"] {
+  :root[data-theme="light"],
+  :root[data-theme="glass"] {
     --color-ink-2: var(--light-color-ink-2);
     --color-plum-pick: var(--light-color-plum-pick);
     --color-plum-faint: var(--light-color-plum-faint);
+  }
+
+  :root[data-theme="light"] {
     --color-card: var(--light-color-card);
     --color-sidebar: var(--light-color-sidebar);
   }
@@ -415,8 +463,7 @@
   }
 
   :root[data-theme="dark"],
-  :root[data-theme="black"],
-  :root[data-theme="glass"] {
+  :root[data-theme="black"] {
     --color-ink-2: var(--dark-color-ink-2);
     --color-plum-pick: var(--dark-color-plum-pick);
     --color-plum-faint: var(--dark-color-plum-faint);
@@ -429,12 +476,8 @@
   }
 
   :root[data-theme="glass"] {
-    --glass-wallpaper:
-      radial-gradient(90% 70% at 100% 100%, #603c51 0%, transparent 65%),
-      radial-gradient(80% 70% at 0% 0%, #403760 0%, transparent 65%),
-      radial-gradient(60% 50% at 85% 10%, #223340 0%, transparent 70%), #15131a;
-    --color-moss-wash: rgba(134, 201, 164, 0.18);
-    --color-warning-wash: rgba(251, 191, 36, 0.18);
-    --color-error-wash: rgba(248, 113, 113, 0.18);
+    --color-moss-wash: rgba(47, 125, 91, 0.14);
+    --color-warning-wash: rgba(217, 119, 6, 0.14);
+    --color-error-wash: rgba(220, 38, 38, 0.14);
   }
 }
