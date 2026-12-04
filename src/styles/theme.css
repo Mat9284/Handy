@@ -381,6 +381,14 @@
     --color-ink-2: var(--light-color-ink-2);
     --color-plum-pick: var(--light-color-plum-pick);
     --color-plum-faint: var(--light-color-plum-faint);
+
+    /* Black and Glass set their own plain card and sidebar colors. */
+    --light-color-card: #f5f5f5;
+    --dark-color-card: #31302e;
+    --light-color-sidebar: #f4f4f4;
+    --dark-color-sidebar: #32312f;
+    --color-card: var(--light-color-card);
+    --color-sidebar: var(--light-color-sidebar);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -388,6 +396,8 @@
       --color-ink-2: var(--dark-color-ink-2);
       --color-plum-pick: var(--dark-color-plum-pick);
       --color-plum-faint: var(--dark-color-plum-faint);
+      --color-card: var(--dark-color-card);
+      --color-sidebar: var(--dark-color-sidebar);
     }
   }
 
@@ -395,6 +405,13 @@
     --color-ink-2: var(--light-color-ink-2);
     --color-plum-pick: var(--light-color-plum-pick);
     --color-plum-faint: var(--light-color-plum-faint);
+    --color-card: var(--light-color-card);
+    --color-sidebar: var(--light-color-sidebar);
+  }
+
+  :root[data-theme="dark"] {
+    --color-card: var(--dark-color-card);
+    --color-sidebar: var(--dark-color-sidebar);
   }
 
   :root[data-theme="dark"],
